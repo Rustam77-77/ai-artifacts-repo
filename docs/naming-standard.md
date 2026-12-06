@@ -3,17 +3,29 @@
 ## Общий принцип
 
 ```
-<решение|common>_<тип>_<краткое-название>_v<NN>.<ext>
+<решение|common|unassigned>_<тип>_<краткое-название>_v<NN>.<ext>
 ```
 
 - **решение** — идентификатор ИИ-решения (`support-drafts`, `doc-summaries`); для общекомандных
-  материалов — `common`.
+  материалов — `common`; для материалов, которые **пока нельзя отнести ни к одному решению**,
+  — `unassigned` (см. ниже).
 - **тип** — рабочая функция файла, одно значение из списка ниже.
 - **краткое-название** — суть артефакта латиницей в kebab-case, 1–3 слова, без пробелов и кириллицы.
 - **v<NN>** — версия в имени файла (`v01`, `v02`, …). Версия всегда двузначная. Разделитель — `_`.
 - **ext** — фактическое расширение (`.md`, `.txt`, `.docx`, `.xlsx`).
 
 Пример: `support-drafts_instruction-system_v01.md`, `common_policy-confidentiality_v01.md`.
+
+## Идентификатор `unassigned`
+
+Материалы, назначение которых не установлено (неразобранные файлы из старых папок), не приписываются
+ни одному решению искусственно. В имени и в карточке (поле `решение:`) для них используется
+идентификатор `unassigned`. Такой материал:
+
+- хранится в `archive/unsorted/` (или `experiments/`, если характер материала ясен) со статусом
+  `needs-review`;
+- после разбора получает имя с идентификатором реального решения или `common` и переносится
+  в рабочую структуру.
 
 ## Допустимые значения <тип>
 
@@ -26,10 +38,11 @@
 | `guide` | Пользовательская документация решения |
 | `policy` | Общекомандные политики и регламенты |
 | `template` | Шаблоны документов репозитория |
+| `unknown` | Тип материала не установлен — используется только для неразобранных файлов (`unassigned`) до классификации |
 
 ## Чего в именах быть не должно
 
-- Слова `final`, `new`, `last`, `новый`, `последний`, `test`, `copy`, `2`, `-ок` как различители.
+- Слова `final`, `new`, `last`, `old`, `новый`, `последний`, `test`, `copy`, `2`, `-ок` как различители.
   Смысл и актуальность фиксируются в **карточке и статусе**, а не в названии.
 - Пробелов, кириллицы в служебной части имени, дат «в честь дня правки» — даты живут в карточке.
 - Личных имён в имени файла (авторство фиксирует карточка).
@@ -51,6 +64,6 @@
 | `rules.docx` | `solutions/support-drafts/context/support-drafts_context-client-communication_v01.md` | Контекст решению поддержки |
 | `instruction_last.docx` | `solutions/doc-summaries/docs/doc-summaries_guide-user_v01.md` | Пользовательская инструкция решения резюмирования |
 | `промпт резюмирования (без имени)` | `solutions/doc-summaries/instructions/doc-summaries_instruction-summarizer_v01.md` | |
-| `test2.xlsx` | `solutions/doc-summaries/tests/doc-summaries_testcase-internal-docs_v01.xlsx` | Тестовые документы для резюмирования |
-| `old_prompt.txt` | `archive/unsorted/archive_unsorted_prompt-old_v01.md` | Назначение не установлено — требует разбора |
-| `prompt_new.txt` | `archive/unsorted/archive_unsorted_prompt-new_v01.md` | Назначение не установлено — требует разбора |
+| `test2.xlsx` | `solutions/doc-summaries/tests/doc-summaries_testcase-internal-docs_v01.md` | В репозитории размещено **Markdown-описание корпуса** (карточка-заглушка), а не сам Excel-файл: оригинал `.xlsx` передаётся владельцем отдельно и получит имя `doc-summaries_testcase-internal-docs_v01.xlsx` |
+| `old_prompt.txt` | `archive/unsorted/unassigned_unknown-prompt-a_v01.md` | Назначение и тип не установлены (`unassigned` + `unknown`) — требует разбора; слово «old» из имени исключено |
+| `prompt_new.txt` | `archive/unsorted/unassigned_unknown-prompt-b_v01.md` | Назначение и тип не установлены (`unassigned` + `unknown`) — требует разбора; слово «new» из имени исключено |
