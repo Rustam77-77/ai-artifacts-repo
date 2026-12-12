@@ -21,10 +21,30 @@
 
 | Раздел | Материал | Статус / версия |
 |---|---|---|
-| Инструкции | [Промпт резюмирования](instructions/doc-summaries_instruction-summarizer_v01.md) | `needs-review`, v01, владелец ТРЕБУЕТ НАЗНАЧЕНИЯ |
-| Документация | [Пользовательская инструкция](docs/doc-summaries_guide-user_v01.md) | `needs-review`, v01 |
+| Инструкции | [Промпт резюмирования](instructions/doc-summaries_instruction-summarizer_v01.md) (CAT-007) | `needs-review`, v01 (исходный: рабочий) — **стандартный промпт для текущего резюмирования** |
+| Инструкции | [Эксперимент: краткое резюме для руководителя](instructions/doc-summaries_instruction-executive-summary_v01.md) (CAT-010) | `experimental` (формат не утверждён, владелец не назначен) |
+| Архив | [Предыдущий вариант промпта](../../archive/superseded/doc-summaries_instruction-summary-historic_v01.md) (CAT-012) | `archived` — для истории, не использовать |
+| Сценарии | [Сценарий резюмирования](scenarios/doc-summaries_scenario-summary_v01.md) (CAT-011) | `needs-review` (исходный: рабочий) |
+| Документация | [Пользовательская инструкция](docs/doc-summaries_guide-user_v01.md) (CAT-009) | `needs-review`, v01 |
 | Тесты | [Тестовые документы](tests/doc-summaries_testcase-internal-docs_v01.md) | `needs-review`, v01 |
 | Контекст | отдельного контекста нет — решение ссылается на общий документ о конфиденциальности | — |
+
+## Состав рабочего комплекта
+
+**Стандартное резюмирование документа** (подтверждено исходными материалами):
+
+1. [Промпт резюмирования](instructions/doc-summaries_instruction-summarizer_v01.md) (CAT-007) — рабочий промпт.
+2. Проверка человеком — сотрудник сверяет ключевые положения ([сценарий](scenarios/doc-summaries_scenario-summary_v01.md), CAT-011).
+
+**Не равнозначны рабочему варианту:**
+
+- [Эксперимент для руководителя](instructions/doc-summaries_instruction-executive-summary_v01.md) (CAT-010) — только в тестах: формат результата не утверждён, владелец не назначен.
+- [Архивный промпт](../../archive/superseded/doc-summaries_instruction-summary-historic_v01.md) (CAT-012) — предыдущий вариант, сохранён для истории; для текущего резюмирования используется CAT-007.
+
+## Каталог
+
+Все артефакты решения зарегистрированы в [каталоге ИИ-артефактов](../../catalog/README.md):
+записи CAT-007…CAT-012, словарь терминов и классификация по рабочим задачам.
 
 ## Общие материалы, используемые решением
 
