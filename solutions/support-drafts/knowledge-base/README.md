@@ -55,6 +55,11 @@ knowledge-base/
 ## Ссылки
 
 - Страница решения: [../page.md](../page.md)
+- **Решения, объясняющие политику корпуса:** [DR-001](../../../decisions/DR-001-rag-source-policy.md) —
+  почему в рабочий retrieval попадают только подтверждённые актуальные знания, а архив и
+  неподтверждённые материалы хранятся, но не используются; [DR-006](../../../decisions/DR-006-primary-source-regulation.md) —
+  почему регламент основной, а памятка — производный вспомогательный материал (заменила
+  ранний подход [DR-005](../../../decisions/DR-005-early-equal-sources.md)).
 - Стандарт именования (тип `kb`): [../../../docs/naming-standard.md](../../../docs/naming-standard.md)
 - Система статусов: [../../../docs/statuses.md](../../../docs/statuses.md)
 - Правила работы с данными (единый источник): [../../../common/policies/common_policy-data-handling_v01.md](../../../common/policies/common_policy-data-handling_v01.md)

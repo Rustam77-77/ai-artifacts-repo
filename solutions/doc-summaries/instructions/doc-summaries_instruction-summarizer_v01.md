@@ -41,6 +41,9 @@
 
 - [Пользовательская инструкция](../docs/doc-summaries_guide-user_v01.md)
 - [Тестовые документы](../tests/doc-summaries_testcase-internal-docs_v01.md)
+- [Решение DR-004: стандартное резюмирование остаётся на этом промпте](../../../decisions/DR-004-standard-document-summary.md) —
+  объясняет, почему executive summary не принят как стандарт (формат не утверждён, владелец не
+  назначен, область не определена).
 - [Страница решения](../page.md)
 - [Общий документ о конфиденциальности](../../../common/policies/common_policy-confidentiality_v01.md)
 
