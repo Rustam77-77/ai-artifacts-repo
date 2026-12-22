@@ -1,0 +1,47 @@
+# Манифест конфигурации: config-04-test-rollback
+# Результат учебного отката (2026-12-22): тестовая конфигурация возвращена к редакции v02.
+# Состав компонентов совпадает с config-02-training-a — это подтверждено в rollback-record.md.
+# Существует как отдельное идентифицируемое состояние («после отката»), а не правка старого
+# манифеста. После создания не редактируется.
+
+release_id: support-drafts-config-04-test-rollback
+environment: training-test
+created: 2026-12-22
+solution: support-drafts
+description: >
+  Тестовая конфигурация после учебного отката: основной промпт снова учебная редакция v02.
+  Редакция v03 сохранена в истории (training-fragments) для изучения и доработки, но больше
+  не используется ни в одной конфигурации.
+rollback_of: "support-drafts-config-03-test-d"
+rollback_record: "solutions/support-drafts/rollback-record.md"
+components:
+  system_instruction:
+    path: "solutions/support-drafts/instructions/support-drafts_instruction-system_v01.md"
+    version: "v01"
+    status: "needs-review"
+  reply_prompt:
+    path: "solutions/support-drafts/instructions/training-fragments/support-drafts_instruction-reply-draft-training_v02.md"
+    version: "v02 (учебная редакция по ситуации A)"
+    status: "needs-review"
+    derived_from: "учебный фрагмент v01"
+    breaking: false
+    note: "ссылка снова указывает на редакцию v02 — совпадает с config-02-training-a"
+  topic_classifier:
+    path: "solutions/support-drafts/instructions/support-drafts_instruction-topic-classifier_v01.md"
+    version: "v01"
+    status: "needs-review"
+  answer_scenario:
+    path: "solutions/support-drafts/scenarios/support-drafts_scenario-answer_v01.md"
+    version: "v01"
+    status: "needs-review"
+    note: "версии компонентов на этапах в исходнике не указаны — требуется уточнение (пробел сохранён)"
+  knowledge_base:
+    path: "solutions/support-drafts/knowledge-base/README.md"
+    version: "не присвоена (единицы знания KB-DELIVERY-001…004 — v01 каждая)"
+    status: "корпус готов к технической проверке retrieval; RAG не реализован"
+model_and_settings: "неизвестно — подтверждённых сведений о модели, настройках генерации и техническом окружении нет (требует уточнения)"
+verification:
+  status: "восстановление состава конфигурации подтверждено; фактическое поведение модели не тестировалось"
+  notes: >
+    Проверены только ссылки на компоненты (все указывают на те же версии, что и config-02-training-a).
+    Полноценного тестирования реального AI-решения после отката не проводилось.

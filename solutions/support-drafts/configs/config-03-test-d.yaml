@@ -1,0 +1,48 @@
+# Манифест конфигурации: config-03-test-d
+# Тестовая конфигурация, которая ВРЕМЕННО указывала на редакцию v03 (JSON-формат, BREAKING).
+# Учебный манифест по условиям кейса ситуации D; 2026-12-22 проверка обнаружила несовместимость
+# формата со следующим этапом сценария, после чего конфигурация была отозвана
+# (см. rollback-record.md и config-04-test-rollback.yaml). После создания не редактируется.
+
+release_id: support-drafts-config-03-test-d
+environment: training-test
+created: 2026-12-22
+solution: support-drafts
+description: >
+  Тестовая конфигурация с учебной редакцией v03 основного промпта (JSON-формат результата:
+  draft_text, requires_review). Помечена BREAKING: совместимость со сценарием
+  support-answer-scenario не подтверждена. Отозвана после обнаружения несовместимости.
+rolled_back: true
+rollback_record: "solutions/support-drafts/rollback-record.md"
+superseded_by: "support-drafts-config-04-test-rollback"
+components:
+  system_instruction:
+    path: "solutions/support-drafts/instructions/support-drafts_instruction-system_v01.md"
+    version: "v01"
+    status: "needs-review"
+  reply_prompt:
+    path: "solutions/support-drafts/instructions/training-fragments/support-drafts_instruction-reply-draft-training_v03.md"
+    version: "v03 (учебная редакция по ситуации D)"
+    status: "needs-review — не готов к рабочему использованию"
+    derived_from: "учебная редакция v02"
+    breaking: true
+    note: "формат результата — JSON (draft_text, requires_review); извлечение текста из draft_text следующим этапом сценария не подтверждено"
+  topic_classifier:
+    path: "solutions/support-drafts/instructions/support-drafts_instruction-topic-classifier_v01.md"
+    version: "v01"
+    status: "needs-review"
+  answer_scenario:
+    path: "solutions/support-drafts/scenarios/support-drafts_scenario-answer_v01.md"
+    version: "v01"
+    status: "needs-review"
+    note: "версии компонентов на этапах в исходнике не указаны; поддержка JSON-формата сценарием не подтверждена — файл сценария не менялся"
+  knowledge_base:
+    path: "solutions/support-drafts/knowledge-base/README.md"
+    version: "не присвоена (единицы знания KB-DELIVERY-001…004 — v01 каждая)"
+    status: "корпус готов к технической проверке retrieval; RAG не реализован"
+model_and_settings: "неизвестно — подтверждённых сведений о модели, настройках генерации и техническом окружении нет (требует уточнения)"
+verification:
+  status: "проверка формата выполнена по условиям учебного кейса: несовместимость обнаружена"
+  notes: >
+    Не является доказательством ошибки реальной языковой модели: результат проверки формата задан
+    условиями учебного кейса. Реальное поведение модели не проверялось.

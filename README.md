@@ -20,7 +20,8 @@ ai-artifacts-repo/
 │   ├── naming-standard.md     ← стандарт именования артефактов
 │   ├── statuses.md            ← система статусов
 │   ├── lifecycle.md           ← жизненный цикл: добавление → пересмотр → архив → удаление
-│   └── ownership.md           ← правила владения артефактами
+│   ├── ownership.md           ← правила владения артефактами
+│   └── versioning-policy.md   ← правила версионирования: номера версий, сохранённые состояния, запрет незаметных правок
 ├── templates/                 ← шаблоны (копируйте их, не изобретайте структуру заново)
 │   ├── artifact-card.md       ← шаблон карточки ИИ-артефакта
 │   ├── solution-page.md       ← шаблон страницы ИИ-решения
@@ -70,7 +71,8 @@ ai-artifacts-repo/
 
 ## Именование и статусы (кратко)
 
-Полные правила: [docs/naming-standard.md](docs/naming-standard.md), [docs/statuses.md](docs/statuses.md).
+Полные правила: [docs/naming-standard.md](docs/naming-standard.md), [docs/statuses.md](docs/statuses.md),
+правила версионирования: [docs/versioning-policy.md](docs/versioning-policy.md).
 
 Имя артефакта: `<решение|common|unassigned>_<тип>_<краткое-название>_v<NN>.<ext>` — например,
 `support-drafts_instruction-system_v01.md`. Слова `final`, `new`, `last`, `old`, `новый` в именах

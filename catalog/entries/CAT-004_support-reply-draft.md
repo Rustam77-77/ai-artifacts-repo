@@ -45,6 +45,27 @@ CAT-004 работает с любыми обращениями, где отве
 
 [solutions/support-drafts/instructions/support-drafts_instruction-reply-draft_v01.md](../../solutions/support-drafts/instructions/support-drafts_instruction-reply-draft_v01.md)
 
+> Полный текст промпта в репозитории отсутствует (файл — карточка-заглушка; оригинал передаётся
+> владельцем). Учебные редакции изменяемой части инструкции — в
+> [training-fragments/](../../solutions/support-drafts/instructions/training-fragments/README.md).
+
+## Версии и история изменений
+
+Обновлено в рамках учебного задания по версионности (2026-12-22). Правила:
+[docs/versioning-policy.md](../../docs/versioning-policy.md).
+
+| Версия | Что это | Где |
+|---|---|---|
+| v01 | Сохранённое исходное состояние артефакта в репозитории (заглушка; нумерация начинается с текущего сохранённого состояния) | [instructions/…_reply-draft_v01.md](../../solutions/support-drafts/instructions/support-drafts_instruction-reply-draft_v01.md) |
+| v01 (фрагмент) | Учебный фрагмент изменяемой инструкции — базовая точка отсчёта задания | [training-fragments/…_v01.md](../../solutions/support-drafts/instructions/training-fragments/support-drafts_instruction-reply-draft-training_v01.md) |
+| v02 | Учебная редакция по ситуации A: явная отметка оператору о нехватке подтверждённых данных; **указана в актуальной учебной конфигурации** (config-02, config-04) | [training-fragments/…_v02.md](../../solutions/support-drafts/instructions/training-fragments/support-drafts_instruction-reply-draft-training_v02.md) |
+| v03 | Учебная редакция по ситуации D: JSON-формат (`draft_text`, `requires_review`), `BREAKING`; **отозвана из тестового использования** (несовместимость со сценарием, [rollback-record](../../solutions/support-drafts/rollback-record.md)) | [training-fragments/…_v03.md](../../solutions/support-drafts/instructions/training-fragments/support-drafts_instruction-reply-draft-training_v03.md) |
+
+Сопутствующие документы: [CHANGELOG.md](../../solutions/support-drafts/CHANGELOG.md) (журнал
+изменений), [version-comparison.md](../../solutions/support-drafts/version-comparison.md)
+(сравнение редакций), [configs/](../../solutions/support-drafts/configs/README.md) (манифесты
+конфигураций).
+
 ## Вход
 
 Обращение клиента + релевантный контекст из базы знаний.

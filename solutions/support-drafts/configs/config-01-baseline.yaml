@@ -1,0 +1,48 @@
+# Манифест конфигурации: config-01-baseline
+# Состав решения support-drafts ДО ситуации A (исходное состояние для этого задания).
+# Учебный манифест: описывает учебную конфигурацию, не является проверенным рабочим выпуском.
+# Создан 2026-12-22 в рамках учебного задания; после создания не редактируется.
+
+release_id: support-drafts-config-01-baseline
+environment: training
+created: 2026-12-22
+solution: support-drafts
+description: >
+  Учебное состояние состава решения до ситуации A: основной промпт — сохранённая версия v01.
+  Файл промпта в репозитории — карточка-заглушка (полный текст не переносился), поэтому
+  в конфигурации дополнительно зафиксирован учебный фрагмент изменяемой инструкции v01.
+components:
+  system_instruction:
+    path: "solutions/support-drafts/instructions/support-drafts_instruction-system_v01.md"
+    version: "v01"
+    status: "needs-review"
+  reply_prompt:
+    path: "solutions/support-drafts/instructions/support-drafts_instruction-reply-draft_v01.md"
+    version: "v01"
+    status: "needs-review"
+    note: "файл-заглушка: полный текст промпта не перенесён, оригинал передаётся владельцем"
+    training_fragment:
+      path: "solutions/support-drafts/instructions/training-fragments/support-drafts_instruction-reply-draft-training_v01.md"
+      version: "v01"
+      note: "учебный фрагмент изменяемой инструкции — точка отсчёта задания; не восстановление исходного текста"
+  topic_classifier:
+    path: "solutions/support-drafts/instructions/support-drafts_instruction-topic-classifier_v01.md"
+    version: "v01"
+    status: "needs-review"
+    note: "исходный статус — рабочий; в новой статусной системе переведёт владелец"
+  answer_scenario:
+    path: "solutions/support-drafts/scenarios/support-drafts_scenario-answer_v01.md"
+    version: "v01"
+    status: "needs-review"
+    note: "версии компонентов на этапах сценария в исходнике не указаны — требуется уточнение (пробел сценария, сохранён как есть)"
+  knowledge_base:
+    path: "solutions/support-drafts/knowledge-base/README.md"
+    version: "не присвоена (единицы знания KB-DELIVERY-001…004 — v01 каждая)"
+    status: "корпус подготовлен и содержательно проверен; готов к технической проверке retrieval; RAG не реализован"
+    source_policy: "DR-001: в корпусе только подтверждённые актуальные знания (delivery_rules_current, действует с 15.08.2026)"
+model_and_settings: "неизвестно — подтверждённых сведений о модели, настройках генерации и техническом окружении в материалах нет (требует уточнения)"
+verification:
+  status: "не проверено полностью"
+  notes: >
+    Состав собран по документам репозитория; совместимость и поведение решения в этой конфигурации
+    не проверялись. Ответственность за вывод в рабочий статус — владелец (ТРЕБУЕТ НАЗНАЧЕНИЯ).

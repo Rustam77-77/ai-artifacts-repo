@@ -41,6 +41,9 @@
 | Почему `support-reply-short.md` не стал стандартным промптом? | [DR-003](DR-003-short-support-replies.md) |
 | Почему `executive-summary-experiment.md` не заменил `document-summary.md`? | [DR-004](DR-004-standard-document-summary.md) |
 | Почему памятка оператора не создаёт единиц знания, хотя тематически подходит? | [DR-006](DR-006-primary-source-regulation.md) (ранее — [DR-005](DR-005-early-equal-sources.md)) |
+| Почему нельзя заменить действующее правило доставки редакцией 2025 года (12 часов)? | [DR-001](DR-001-rag-source-policy.md) + [журнал запросов на изменение, CR-001](../solutions/support-drafts/change-requests.md) |
+| Почему short-промпт не включён в рабочую конфигурацию по предложению сотрудника? | [DR-003](DR-003-short-support-replies.md) + [журнал запросов на изменение, CR-002](../solutions/support-drafts/change-requests.md) |
+| Почему нельзя молча править содержимое сохранённой версии артефакта? | [Правила версионирования](../docs/versioning-policy.md) |
 
 ## Как связаны решения и артефакты
 
