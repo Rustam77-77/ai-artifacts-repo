@@ -26,7 +26,7 @@
 ## Справочные материалы по версиям
 
 - Правила версионирования: [docs/versioning-policy.md](../../../../docs/versioning-policy.md)
-- Журнал изменений: [../CHANGELOG.md](../CHANGELOG.md)
-- Сравнение редакций: [../version-comparison.md](../version-comparison.md)
-- Манифесты конфигураций: [../configs/README.md](../configs/README.md)
-- Запись об откате редакции v03: [../rollback-record.md](../rollback-record.md)
+- Журнал изменений: [../../CHANGELOG.md](../../CHANGELOG.md)
+- Сравнение редакций: [../../version-comparison.md](../../version-comparison.md)
+- Манифесты конфигураций: [../../configs/README.md](../../configs/README.md)
+- Запись об откате редакции v03: [../../rollback-record.md](../../rollback-record.md)
