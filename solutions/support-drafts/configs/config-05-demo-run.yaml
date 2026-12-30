@@ -1,0 +1,55 @@
+# Манифест конфигурации: config-05-demo-run
+# Создан 2026-12-30 в рамках итогового проекта («Версионная командная среда ИИ-артефактов»):
+# конфигурация для фактического воспроизводимого запуска рабочего сценария (прогон RUN-10).
+# Отличие от config-02/config-04 — состав компонентов тот же, но модель и способ запуска
+# зафиксированы (в предыдущих манифестах они были «неизвестно — требует уточнения»).
+# После создания не редактируется.
+
+release_id: support-drafts-config-05-demo-run
+environment: training-demo-run
+created: 2026-12-30
+solution: support-drafts
+description: >
+  Демонстрационная конфигурация для фактического запуска рабочего сценария «подготовка
+  черновика ответа на обращение по доставке». Состав компонентов совпадает с
+  config-02-training-a / config-04-test-rollback (учебная редакция v02 промпта после
+  ситуации A); отличие — зафиксированы модель, интерфейс запуска и способ подачи контекста.
+based_on: "support-drafts-config-04-test-rollback"
+components:
+  system_instruction:
+    path: "solutions/support-drafts/instructions/support-drafts_instruction-system_v01.md"
+    version: "v01"
+    status: "review"
+    note: "файл — карточка-заглушка; для запуска используется ролевая часть из учебной редакции промпта v02 (см. ниже)"
+  reply_prompt:
+    path: "solutions/support-drafts/instructions/training-fragments/support-drafts_instruction-reply-draft-training_v02.md"
+    version: "v02 (учебная редакция по ситуации A)"
+    status: "review"
+    breaking: false
+  topic_classifier:
+    path: "solutions/support-drafts/instructions/support-drafts_instruction-topic-classifier_v01.md"
+    version: "v01"
+    status: "review"
+    note: "файл — карточка-заглушка; темы и категории описаны в карточке CAT-006, на прогоне этап выполнен вручную по описанию"
+  answer_scenario:
+    path: "solutions/support-drafts/scenarios/support-drafts_scenario-answer_v01.md"
+    version: "v01"
+    status: "review"
+    note: "версии компонентов на этапах сценария в исходнике не указаны (пробел сохранён); для прогона состав этапов зафиксирован в runbook.md"
+  knowledge_base:
+    path: "solutions/support-drafts/knowledge-base/README.md"
+    version: "не присвоена (единицы знания KB-DELIVERY-001…004 — v01 каждая)"
+    status: "корпус готов; единицы KB-DELIVERY-001…004 — review"
+    context_for_run: "единицы KB-DELIVERY-001…004 подаются в контекст вручную целиком (RAG не реализован)"
+model_and_settings:
+  model: "GLM Flash (provider ruoc-flash) — языковая модель, встроенная в Cleo Code"
+  interface: "чат Cleo Code (ручной запуск: инструкция и контекст передаются в сообщении)"
+  generation_settings: "по умолчанию; никакие параметры генерации отдельно не задавались"
+  date_of_run: "2026-12-30"
+  operator: "Юлия Калита (учебная роль владельца)"
+verification:
+  status: "фактический прогон RUN-10 выполнен 2026-12-30 на тестовом случае TC-R10 (обращение по доставке, граничный случай «менее 24 часов»); результат и проверка по критериям QC-01…QC-07 — в quality/test-runs.md и testing/"
+  notes: >
+    Это первый прогон решения с полностью известными моделью, интерфейсом и контекстом.
+    Он не заменяет промышленного тестирования и не меняет статусы материалов на active:
+    постановка в работу — решение владельца по правилам docs/lifecycle.md.

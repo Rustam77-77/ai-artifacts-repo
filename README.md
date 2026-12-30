@@ -58,6 +58,11 @@ ai-artifacts-repo/
 ассистент не отправляет ответы сам и т.п.). Откройте [индекс решений](decisions/README.md) —
 там собраны decision records с альтернативами, причинами, компромиссами и условиями пересмотра.
 
+**Я хочу выполнить рабочий сценарий ИИ-решения (запустить его).** Откройте инструкцию по запуску
+решения — для `support-drafts` это [solutions/support-drafts/runbook.md](solutions/support-drafts/runbook.md);
+актуальная конфигурация и паспорт решения также доступны из [его страницы](solutions/support-drafts/page.md)
+и [паспорта](solutions/support-drafts/solution-passport.md).
+
 **Я хочу понять, как проверяется качество ИИ-решения.** Стандарт фиксации качества —
 [docs/quality-standard.md](docs/quality-standard.md); для решения `support-drafts` — журнал прогонов,
 отчёт и план улучшений в [solutions/support-drafts/quality/](solutions/support-drafts/quality/) (ссылки
@@ -74,6 +79,27 @@ ai-artifacts-repo/
 **Материал нельзя отнести к конкретному решению.** Не приписывайте его первому попавшемуся решению:
 в имени и в карточке используется идентификатор `unassigned` (см. [docs/naming-standard.md](docs/naming-standard.md)),
 материал ждёт разбора в `archive/unsorted/`.
+
+## Итоговый проект: паспорт, запуск и проверка воспроизводимости (2026-12-30)
+
+Для решения `support-drafts` (основное решение итогового проекта «Версионная командная среда
+ИИ-артефактов»):
+
+- **Паспорт решения** — [solutions/support-drafts/solution-passport.md](solutions/support-drafts/solution-passport.md):
+  назначение, пользователи, входы/выходы, компоненты, контекст, ограничения, актуальная конфигурация;
+- **Инструкция по запуску** — [solutions/support-drafts/runbook.md](solutions/support-drafts/runbook.md):
+  один поддерживаемый сценарий (тема «доставка») с порядком действий и проверкой результата;
+- **Конфигурация прогона** — [config-05-demo-run.yaml](solutions/support-drafts/configs/config-05-demo-run.yaml):
+  модель и способ подачи контекста зафиксированы (в config-01…config-04 они неизвестны);
+- **Воспроизводимость** — фактические прогоны RUN-10 и RUN-11 (2026-12-30) с полными свидетельствами:
+  [solutions/support-drafts/testing/README.md](solutions/support-drafts/testing/README.md);
+- **Проверка передачи проекта** — [solutions/support-drafts/handover-check.md](solutions/support-drafts/handover-check.md):
+  прохождение проекта «глазами нового специалиста» и исправления по её результатам;
+- **Качество** — журнал прогонов, отчёт и план улучшений:
+  [solutions/support-drafts/quality/](solutions/support-drafts/quality/README.md).
+
+Смоделированные учебные прогоны (RUN-01…RUN-09) и фактические запуски модели (RUN-10, RUN-11)
+в документации разделены явно.
 
 ## Именование и статусы (кратко)
 
@@ -137,5 +163,6 @@ ai-artifacts-repo/
 | `support-drafts` | Черновики ответов для клиентской поддержки | [solutions/support-drafts/page.md](solutions/support-drafts/page.md) |
 | `doc-summaries` | Краткие резюме внутренних документов | [solutions/doc-summaries/page.md](solutions/doc-summaries/page.md) |
 
-> Все материалы обоих решений сейчас в статусе `needs-review`: они перенесены из старой папки без
-> назначенных владельцев. Это первое, что нужно закрыть команде — см. страницы решений.
+> Значимые материалы решения `support-drafts` — в статусе `review`: 2026-12-30 владельцем назначена
+> Юлия Калита (учебная роль владельца); постановка в рабочий статус и даты пересмотра — её решение.
+> Материалы `doc-summaries` пока без владельцев (`needs-review`) — см. страницы решений.
